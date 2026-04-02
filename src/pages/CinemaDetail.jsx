@@ -22,7 +22,7 @@ export default function CinemaDetail() {
       </button>
 
       <div className="section-header" style={{ textAlign: 'left', display: 'flex', alignItems: 'flex-end', gap: '1rem', flexWrap: 'wrap' }}>
-        <img src={cinema.image} alt={cinema.name} style={{ width: '100px', height: '100px', borderRadius: '1rem', objectFit: 'cover' }} />
+        <img src={cinema.image} alt={cinema.name} className="cinema-thumb" loading="lazy" />
         <div>
           <h2>{cinema.name}</h2>
           <p className="text-muted">Now Showing</p>
@@ -33,7 +33,7 @@ export default function CinemaDetail() {
         {movies.map(movie => (
           <div key={movie.id} className="card glass">
             <div className="card-image-wrap poster">
-              <img src={movie.poster} alt={movie.title} className="card-image" />
+              <img src={movie.poster} alt={movie.title} className="card-image" loading="lazy" />
               {movie.tags && movie.tags.length > 0 && (
                 <div className="tags-container">
                   {movie.tags.map(tag => (

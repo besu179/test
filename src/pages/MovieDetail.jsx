@@ -1,5 +1,6 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
+import clsx from 'clsx';
 import { mockCinemas, mockMovies, mockShowtimes } from '../data/mockData';
 import { ArrowLeft, MapPin, Calendar, Clock, Ticket } from 'lucide-react';
 import SeatMap from '../components/SeatMap';
@@ -52,17 +53,25 @@ export default function MovieDetail() {
           <p className="text-muted">No showtimes available.</p>
         ) : (
           <div className="showtimes-flex">
-            {showtimesList.map(st => (
-              <button
-                key={st.id}
-                className={`showtime-btn ${selectedShowtime?.id === st.id ? 'active' : ''}`}
-                onClick={() => setSelectedShowtime(st)}
-              >
-                <div className="st-time"><Clock size={14}/> {st.time}</div>
-                <div className="st-date"><Calendar size={14}/> {st.date}</div>
-                <div className="st-hall"><Ticket size={14}/> {st.hall}</div>
-              </button>
-            ))}
+            {showtimesList.map(st => {
+              const isSoldOut = st.bookedSeats >= st.totalSeats;
+              return (
+                <button
+                  key={st.id}
+                  className={clsx('showtime-btn', {
+                    active: selectedShowtime?.id === st.id,
+                    'sold-out': isSoldOut,
+                  })}
+                  onClick={() => !isSoldOut && setSelectedShowtime(st)}
+                  disabled={isSoldOut}
+                  aria-pressed={selectedShowtime?.id === st.id}
+                >
+                  <div className="st-time"><Clock size={14}/> {st.time}</div>
+                  <div className="st-date"><Calendar size={14}/> {st.date}</div>
+                  <div className="st-hall"><Ticket size={14}/> {st.hall}{isSoldOut ? ' · Sold Out' : ''}</div>
+                </button>
+              );
+            })}
           </div>
         )}
       </div>
